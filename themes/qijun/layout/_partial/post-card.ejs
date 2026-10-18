@@ -1,0 +1,20 @@
+<article class="card">
+  <div class="card-meta">
+    <time datetime="<%= post.date.toISOString() %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+    <% if (post.categories && post.categories.length) { %>
+      <span class="dot">·</span>
+      <a class="card-cat" href="<%- url_for(post.categories.first().path) %>"><%= post.categories.first().name %></a>
+    <% } %>
+    <span class="dot">·</span>
+    <span><%= reading_minutes(post) %> 分钟阅读</span>
+  </div>
+  <h2 class="card-title"><a href="<%- url_for(post.path) %>"><%= post.title || '无标题' %></a></h2>
+  <p class="card-desc"><%= post_summary(post) %></p>
+  <% if (post.tags && post.tags.length) { %>
+  <ul class="tag-list">
+    <% post.tags.limit(4).each(function (tag) { %>
+      <li><a class="chip" href="<%- url_for(tag.path) %>">#<%= tag.name %></a></li>
+    <% }) %>
+  </ul>
+  <% } %>
+</article>

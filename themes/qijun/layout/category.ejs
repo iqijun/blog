@@ -1,0 +1,19 @@
+<div class="container list-wrap">
+  <header class="page-head">
+    <p class="page-kicker">分类</p>
+    <h1 class="page-title"><%= page.category %></h1>
+    <p class="page-sub"><%= page.posts.length %> 篇文章</p>
+  </header>
+
+  <div class="card-list">
+    <% page.posts.each(function (post) { %>
+      <%- partial('_partial/post-card', { post: post }) %>
+    <% }) %>
+  </div>
+
+  <% if (page.total > 1) { %>
+  <nav class="pagination" aria-label="分页">
+    <%- paginator({ prev_text: '← 上一页', next_text: '下一页 →', mid_size: 1, end_size: 1, space: '<span class="page-number gap">…</span>' }) %>
+  </nav>
+  <% } %>
+</div>

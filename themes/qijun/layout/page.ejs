@@ -1,0 +1,37 @@
+<div class="container list-wrap">
+  <header class="page-head">
+    <%# 标签/分类页的源文件标题是英文 tags/categories,这里按类型显示中文 %>
+    <h1 class="page-title"><%= page.type === 'tags' ? '标签' : page.type === 'categories' ? '分类' : page.title %></h1>
+  </header>
+
+  <% if (page.type === 'tags') { %>
+    <%# 标签页: 按文章数降序,再按名称 %>
+    <% var tags = site.tags.filter(function (t) { return t.length > 0; }).toArray()
+         .sort(function (a, b) { return b.length - a.length || a.name.localeCompare(b.name, 'zh-Hans-CN'); }); %>
+    <p class="page-sub">共 <%= tags.length %> 个标签</p>
+    <ul class="tag-cloud">
+      <% tags.forEach(function (tag) { %>
+        <li><a class="chip" href="<%- url_for(tag.path) %>">#<%= tag.name %><span class="tag-count"><%= tag.length %></span></a></li>
+      <% }) %>
+    </ul>
+
+  <% } else if (page.type === 'categories') { %>
+    <% var cats = site.categories.filter(function (c) { return c.length > 0; }).toArray()
+         .sort(function (a, b) { return b.length - a.length; }); %>
+    <p class="page-sub">共 <%= cats.length %> 个分类</p>
+    <ul class="cat-grid">
+      <% cats.forEach(function (cat) { %>
+        <li>
+          <a class="cat-card" href="<%- url_for(cat.path) %>">
+            <span class="cat-name"><%= cat.name %></span>
+            <span class="cat-count"><%= cat.length %> 篇</span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+
+  <% } else { %>
+    <div class="prose"><%- page.content %></div>
+    <%- partial('_partial/comments') %>
+  <% } %>
+</div>

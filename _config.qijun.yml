@@ -1,0 +1,26 @@
+# qijun 主题的个人设置,覆盖 themes/qijun/_config.yml 中的同名项。
+
+menu:
+  首页: /
+  归档: /archives/
+  分类: /categories/
+  标签: /tags/
+  关于: /about/
+
+profile:
+  avatar: /images/avatar.jpg
+  name: 骐骏
+  bio: 学习 · 记录 · 分享
+  social:
+    GitHub: https://github.com/iqijun
+    RSS: /atom.xml
+
+utterances:
+  enable: true
+  repo: iqijun/iqijun.github.io
+  issue_term: pathname
+
+busuanzi: true
+
+footer:
+  since: 2016

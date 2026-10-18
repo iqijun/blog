@@ -1,0 +1,42 @@
+# qijun 主题默认配置。个人设置写在站点根目录的 _config.qijun.yml,会覆盖这里的同名项。
+
+# 顶部导航: 名称: 路径 (名称直接显示)
+menu:
+  首页: /
+  归档: /archives/
+  分类: /categories/
+  标签: /tags/
+  关于: /about/
+
+# 首页个人区
+profile:
+  avatar: /images/avatar.jpg
+  name: # 缺省用 config.title
+  bio: # 缺省用 config.subtitle
+  social: # 例: GitHub: https://github.com/xxx
+
+# 字体: 标题使用的 Web 字体样式表(留空则只用系统字体)
+font:
+  heading_css: https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css
+  heading_family: '"LXGW WenKai Screen"'
+
+# 文章页
+post:
+  toc: true            # 宽屏下显示右侧目录
+  toc_max_depth: 3
+  download_md: true    # 文末「下载 Markdown」
+  related_nav: true    # 上一篇 / 下一篇
+
+# 评论 (utterances)
+utterances:
+  enable: false
+  repo: # owner/repo
+  issue_term: pathname
+
+# 不蒜子访问统计
+busuanzi: false
+
+# 页脚
+footer:
+  since: 2016
+  text: # 自定义页脚文字,可含 HTML

@@ -1,0 +1,57 @@
+<%
+var siteTitle = config.title;
+var pageTitle;
+if (is_home() && page.current > 1) pageTitle = '第 ' + page.current + ' 页 | ' + siteTitle;
+else if (is_home()) pageTitle = siteTitle + (config.subtitle ? ' · ' + config.subtitle : '');
+else if (is_archive()) pageTitle = '归档 | ' + siteTitle;
+else if (page.type === 'tags') pageTitle = '标签 | ' + siteTitle;
+else if (page.type === 'categories') pageTitle = '分类 | ' + siteTitle;
+else if (is_tag()) pageTitle = '标签：' + page.tag + ' | ' + siteTitle;
+else if (is_category()) pageTitle = '分类：' + page.category + ' | ' + siteTitle;
+else pageTitle = (page.title || '') + ' | ' + siteTitle;
+
+var desc = page.description;
+if (!desc && is_post()) desc = strip_html(page.content).replace(/\s+/g, ' ').trim().slice(0, 150);
+if (!desc) desc = config.description || config.subtitle || siteTitle;
+
+var boot = {
+  root: config.root,
+  search: url_for('/search.xml'),
+  utterances: (theme.utterances && theme.utterances.enable && page.comments !== false && is_post())
+    ? { repo: theme.utterances.repo, issueTerm: theme.utterances.issue_term || 'pathname' }
+    : null
+};
+%>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= pageTitle %></title>
+<meta name="description" content="<%= desc %>">
+<meta name="author" content="<%= config.author %>">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="<%= full_url_for(page.path) %>">
+
+<meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>">
+<meta property="og:site_name" content="<%= siteTitle %>">
+<meta property="og:title" content="<%= is_home() ? siteTitle : page.title || pageTitle %>">
+<meta property="og:description" content="<%= desc %>">
+<meta property="og:url" content="<%= full_url_for(page.path) %>">
+
+<link rel="icon" href="<%- url_for('/favicon.ico') %>">
+<link rel="alternate" type="application/atom+xml" title="<%= siteTitle %>" href="<%- url_for('/atom.xml') %>">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="<%- url_for('/llms.txt') %>">
+
+<%# 在样式加载前设定主题,避免深色模式下闪白 %>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()</script>
+
+<% if (theme.font && theme.font.heading_css) { %>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="<%= theme.font.heading_css %>" media="print" onload="this.media='all'">
+<% } %>
+<link rel="stylesheet" href="<%- url_for('/css/main.css') %>?v=<%= Date.now().toString(36) %>">
+<%# 必须放在 main.css 之后,否则 :root 中的默认值会覆盖它 %>
+<% if (theme.font && theme.font.heading_family) { %>
+<style>:root{--font-heading:<%- theme.font.heading_family %>,var(--font-heading-fallback)}</style>
+<% } %>
+<script>window.__QJ=<%- JSON.stringify(boot).replace(/</g, '\\u003c') %></script>

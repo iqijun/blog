@@ -36,6 +36,8 @@ filename_case: 0
 render_drafts: false
 post_asset_folder: false
 relative_link: false
+# 文章没写 updated 时用发布日期,而不是文件修改时间(CI 检出后所有文件的 mtime 都是"现在")
+updated_option: 'date'
 future: true
 highlight:
   enable: true
@@ -88,7 +90,7 @@ index_generator:
 ## Themes: https://hexo.io/themes/
 
 #theme: landscape
-theme: next
+theme: qijun
 
 search:
   path: search.xml

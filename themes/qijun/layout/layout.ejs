@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+  <%- partial('_partial/head') %>
+</head>
+<body class="<%= is_post() ? 'is-post' : is_home() ? 'is-home' : 'is-list' %>">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <%- partial('_partial/header') %>
+  <main id="main" class="site-main">
+    <%- body %>
+  </main>
+  <%- partial('_partial/footer') %>
+  <script src="<%- url_for('/js/main.js') %>?v=<%= Date.now().toString(36) %>" defer></script>
+</body>
+</html>

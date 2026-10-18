@@ -4,17 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a personal blog built with Hexo (v8.1.1), a fast, simple and powerful static site generator. The blog uses the Next theme (Pisces scheme) and is published at https://blog.full-stacker.com.
+This is a personal blog built with Hexo (v8.1.1), a fast, simple and powerful static site generator. The blog uses a custom theme (`qijun`) and is published at https://blog.full-stacker.com.
 
 ## Architecture
 
 - **Static Site Generator**: Hexo converts Markdown posts into static HTML
-- **Theme**: Next theme v8 (located in `themes/next/`)
+- **Theme**: custom `qijun` theme (`themes/qijun/`); the old Next v8 theme remains in `themes/next/` as a fallback
 - **Content**: Blog posts in `source/_posts/` (123+ posts), primarily in Chinese
 - **Deployment**: CI/CD via GitHub Actions to external repo `iqijun/iqijun.github.io`
 - **Configuration Split**:
   - `_config.yml`: Main Hexo configuration (site metadata, directories, deployment)
-  - `_config.next.yml`: Next theme configuration (appearance, features, plugins)
+  - `_config.qijun.yml`: personal settings for the qijun theme (`_config.next.yml` is for the old Next theme)
 
 ## Common Commands
 
@@ -72,13 +72,19 @@ To deploy manually: `hexo generate && hexo deploy`
 
 ## Theme Customization
 
-The Next theme is checked in as a regular directory (not a git submodule) at `themes/next/`. Theme configuration lives in `_config.next.yml` at the root, not in the theme directory itself.
+The site uses a self-written theme, `qijun`, at `themes/qijun/` (EJS templates, plain CSS/JS, no build step). Defaults live in `themes/qijun/_config.yml`; personal settings (menu, profile, comments, stats) go in `_config.qijun.yml` at the root and override them.
 
-Current theme settings:
-- Scheme: Pisces
-- Dark mode: enabled
-- Search: hexo-generator-searchdb
-- Word counter: enabled
+- Layouts: `layout/` (`index`, `post`, `page`, `archive`, `tag`, `category`; partials in `_partial/`). The tags and categories index pages are `page.ejs` switching on front matter `type`.
+- Styles: `source/css/main.css`. Colors/fonts/widths are CSS variables at the top; dark mode is `data-theme="dark"` on `<html>` (set before first paint in `head.ejs`).
+- Behavior: `source/js/main.js` (theme toggle, search over `/search.xml`, code copy button, image lightbox, TOC highlight, utterances).
+- Helpers: `scripts/helpers.js` (`post_summary`, `reading_minutes`, `group_by_year`, ...).
+- Heading font is LXGW WenKai from a CDN (`font.heading_css`); it only ships weight 400, so headings use `font-synthesis: none`.
+- Pitfall: Hexo's code highlighter emits bare classes (`.string`, `.tag`, `.title`), so never reuse those as global class names. Don't set `display:block` on `.line` (Hexo already emits `<br>` per line).
+- `_config.yml` sets `updated_option: 'date'` so posts without `updated` don't show the build date as their update time. After changing `_config.yml`, run `hexo clean` (cached `db.json` keeps old values).
+
+The old Next theme (`themes/next/`, `_config.next.yml`, `source/_data/*.njk`) is kept only as a fallback: set `theme: next` to switch back.
+
+Local preview with screenshots: any headless Chrome works; pages are static, so `hexo server` plus Chrome DevTools Protocol is enough.
 
 ## Key Plugins
 

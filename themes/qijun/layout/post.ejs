@@ -1,0 +1,84 @@
+<%
+var tocHtml = '';
+if (theme.post.toc && page.toc !== false) {
+  tocHtml = toc(page.content, { list_number: false, max_depth: theme.post.toc_max_depth || 3, class: 'toc' });
+}
+var hasToc = Boolean(tocHtml && tocHtml.trim());
+%>
+<article class="post">
+  <header class="container post-header">
+    <% if (page.categories && page.categories.length) { %>
+    <div class="post-crumb">
+      <a href="<%- url_for('/') %>">首页</a><span class="sep">/</span><a href="<%- url_for(page.categories.first().path) %>"><%= page.categories.first().name %></a>
+    </div>
+    <% } %>
+    <h1 class="post-title"><%= page.title %></h1>
+
+    <div class="post-meta">
+      <time datetime="<%= page.date.toISOString() %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+      <% if (show_updated(page)) { %>
+        <span class="dot">·</span><span>更新于 <time datetime="<%= page.updated.toISOString() %>"><%= date(page.updated, 'YYYY-MM-DD') %></time></span>
+      <% } %>
+      <span class="dot">·</span><span><%= char_count(page) %> 字</span>
+      <span class="dot">·</span><span><%= reading_minutes(page) %> 分钟阅读</span>
+      <% if (theme.busuanzi) { %>
+        <span class="dot">·</span><span id="busuanzi_container_page_pv" style="display:none">阅读 <span id="busuanzi_value_page_pv"></span></span>
+      <% } %>
+    </div>
+
+    <% if (page.description) { %>
+      <p class="post-lede"><%= page.description %></p>
+    <% } %>
+
+    <% if (page.tags && page.tags.length) { %>
+    <ul class="tag-list">
+      <% page.tags.each(function (tag) { %>
+        <li><a class="chip" href="<%- url_for(tag.path) %>">#<%= tag.name %></a></li>
+      <% }) %>
+    </ul>
+    <% } %>
+  </header>
+
+  <div class="container post-layout<%= hasToc ? ' has-toc' : '' %>">
+    <div class="post-main">
+      <div class="prose" id="post-content"><%- page.content %></div>
+
+      <footer class="post-footer">
+        <% if (theme.post.download_md) { %>
+        <p class="post-actions">
+          <a class="btn-ghost" href="<%- url_for(page.path) %>index.md" download="<%= page.title %>.md">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            下载 Markdown
+          </a>
+        </p>
+        <% } %>
+
+        <% if (theme.post.related_nav && (page.prev || page.next)) { %>
+        <nav class="post-nav" aria-label="上下篇">
+          <% if (page.prev) { %>
+            <a class="post-nav-item prev" href="<%- url_for(page.prev.path) %>" rel="prev">
+              <span class="label">← 上一篇</span><span class="name"><%= page.prev.title %></span>
+            </a>
+          <% } else { %><span></span><% } %>
+          <% if (page.next) { %>
+            <a class="post-nav-item next" href="<%- url_for(page.next.path) %>" rel="next">
+              <span class="label">下一篇 →</span><span class="name"><%= page.next.title %></span>
+            </a>
+          <% } %>
+        </nav>
+        <% } %>
+
+        <%- partial('_partial/comments') %>
+      </footer>
+    </div>
+
+    <% if (hasToc) { %>
+    <aside class="toc-aside" aria-label="文章目录">
+      <div class="toc-box">
+        <p class="toc-title">目录</p>
+        <%- tocHtml %>
+      </div>
+    </aside>
+    <% } %>
+  </div>
+</article>
