@@ -528,6 +528,17 @@ h1, h2, h3, h4 { line-height: 1.35; margin: 0; }
 .post-footer { margin-top: 56px; }
 .post-actions { margin: 0 0 24px; }
 
+.related-posts { margin: 0 0 28px; }
+.related-title {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+}
+.related-posts ul { margin: 0; padding: 0; list-style: none; }
+.related-posts li + li { margin-top: 8px; }
+.related-posts a { color: var(--text-2); }
+.related-posts a:hover { color: var(--accent); }
+
 .btn-ghost {
   display: inline-flex;
   align-items: center;
@@ -957,7 +968,7 @@ figure.highlight:hover .copy-btn,
 }
 
 @media print {
-  .site-header, .site-footer, .toc-aside, .to-top, .comments, .post-actions, .post-nav, .search, .lightbox { display: none !important; }
+  .site-header, .site-footer, .toc-aside, .to-top, .comments, .post-actions, .post-nav, .related-posts, .search, .lightbox { display: none !important; }
   body { background: #fff; color: #000; }
   .prose { color: #000; }
 }

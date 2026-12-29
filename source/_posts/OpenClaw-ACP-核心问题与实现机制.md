@@ -5,6 +5,7 @@ tags:
   - OpenClaw
   - ACP
   - AI编程
+description: "梳理 OpenClaw ACP 的工具碎片化、上下文缺失和多代理协作问题，说明基于 JSON-RPC 的桥接架构、会话管理与事件推送，以及通过 acpx 集成外部编码工具的实现机制。"
 ---
 
 ## 核心问题

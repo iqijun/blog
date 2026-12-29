@@ -41,3 +41,30 @@ hexo.extend.helper.register('group_by_year', function (posts) {
 hexo.extend.helper.register('show_updated', function (post) {
   return Boolean(post.updated && post.date && post.updated.diff(post.date, 'days') >= 1);
 });
+
+// 规范 URL: 首页去掉 index.html,其余保持 Hexo 路径
+hexo.extend.helper.register('canonical_url', function (path) {
+  const raw = path == null ? this.path : path;
+  if (!raw || raw === 'index.html') return this.full_url_for('/');
+  return this.full_url_for(raw);
+});
+
+// 相关文章: 按共同标签数排序,其次按日期
+hexo.extend.helper.register('related_posts', function (post, limit = 3) {
+  if (!post || !post.tags || !post.tags.length) return [];
+  const tagIds = new Set();
+  post.tags.each(tag => tagIds.add(tag._id));
+
+  const scored = [];
+  this.site.posts.each(candidate => {
+    if (candidate._id === post._id) return;
+    let score = 0;
+    candidate.tags.each(tag => {
+      if (tagIds.has(tag._id)) score += 1;
+    });
+    if (score > 0) scored.push({ post: candidate, score });
+  });
+
+  scored.sort((a, b) => b.score - a.score || b.post.date.valueOf() - a.post.date.valueOf());
+  return scored.slice(0, limit).map(item => item.post);
+});
