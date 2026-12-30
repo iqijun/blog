@@ -26,7 +26,11 @@
 <% } %>
 
 <div class="container list-wrap">
-  <h2 class="section-title"><%= page.current === 1 ? '最新文章' : '文章 · 第 ' + page.current + ' 页' %></h2>
+  <% if (page.current === 1) { %>
+  <h2 class="section-title">最新文章</h2>
+  <% } else { %>
+  <h1 class="section-title">文章 · 第 <%= page.current %> 页</h1>
+  <% } %>
   <div class="card-list">
     <% page.posts.each(function (post) { %>
       <%- partial('_partial/post-card', { post: post }) %>

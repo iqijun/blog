@@ -53,6 +53,18 @@ var hasToc = Boolean(tocHtml && tocHtml.trim());
         </p>
         <% } %>
 
+        <% var related = related_posts(page, 3); %>
+        <% if (related.length) { %>
+        <nav class="related-posts" aria-label="相关文章">
+          <h2 class="related-title">相关文章</h2>
+          <ul>
+            <% related.forEach(function (item) { %>
+              <li><a href="<%- url_for(item.path) %>"><%= item.title %></a></li>
+            <% }) %>
+          </ul>
+        </nav>
+        <% } %>
+
         <% if (theme.post.related_nav && (page.prev || page.next)) { %>
         <nav class="post-nav" aria-label="上下篇">
           <% if (page.prev) { %>

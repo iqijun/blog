@@ -7,6 +7,7 @@ tags:
   - Next主题
   - 博客搭建
   - GitHub Pages
+description: "记录将 Hexo 从 3.9.0 升级到 8.1.1 的过程，并说明 Next 主题配置、本地搜索、字数统计和 GitHub Pages 双仓库部署步骤。"
 ---
 
 ## 前言
