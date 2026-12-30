@@ -9,6 +9,12 @@ on:
     branches:
       - main
       - master
+  workflow_dispatch:
+    inputs:
+      push_latest_count:
+        description: 手动补推 sitemap 中最新的 N 篇文章
+        required: false
+        default: '5'
 
 jobs:
   build-and-deploy:
@@ -19,6 +25,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -37,9 +45,55 @@ jobs:
         with:
           external_repository: iqijun/iqijun.github.io
           publish_branch: master
-          publish_dir: ./public
           force_orphan: true
           keep_files: false
           user_name: 'GitHub Actions'
           user_email: 'actions@github.com'
           deploy_key: ${{ secrets.DEPLOY_KEY }}
+          publish_dir: ./public
+
+      - name: Collect URLs for search engines
+        id: collect_urls
+        if: github.event_name != 'pull_request'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          PUSH_LATEST_COUNT: ${{ github.event.inputs.push_latest_count }}
+        run: |
+          set -euo pipefail
+          : > push-urls.txt
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            COUNT="${PUSH_LATEST_COUNT:-5}"
+            echo "workflow_dispatch: 补推 sitemap 中最新 ${COUNT} 篇文章"
+            node tools/collect-push-urls.mjs --sitemap public/sitemap.xml --latest "$COUNT" > push-urls.txt
+          else
+            BEFORE="${BEFORE_SHA:-}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              echo "github.event.before 不可用,跳过文章 URL 推送"
+            else
+              git -c core.quotepath=false diff --name-only "$BEFORE" "$AFTER_SHA" -- source/_posts/ > changed-posts.txt || true
+              echo "本次变更的文章文件:"
+              cat changed-posts.txt || true
+              if [ ! -s changed-posts.txt ]; then
+                echo "未匹配到文章变更,跳过文章 URL 推送"
+              else
+                node tools/collect-push-urls.mjs --sitemap public/sitemap.xml --changed-files changed-posts.txt > push-urls.txt
+              fi
+            fi
+          fi
+          echo "待推送 URL:"
+          cat push-urls.txt || true
+          if [ -s push-urls.txt ]; then
+            echo "has_urls=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_urls=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Push URLs to Bing IndexNow and Baidu
+        if: github.event_name != 'pull_request' && steps.collect_urls.outputs.has_urls == 'true'
+        continue-on-error: true
+        env:
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+          PUSH_URLS_FILE: push-urls.txt
+        run: node tools/push-search-engines.mjs

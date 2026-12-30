@@ -26,6 +26,7 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - ecdde7e01d7324c7fd099d9f7eeccb6e.txt
 
 # Writing
 new_post_name: :title.md # File name of new posts
