@@ -26,5 +26,10 @@ analytics:
   google: # 填入 GA4 衡量 ID（G-XXXXXXXXXX），留空不启用
   baidu:  # 填入百度统计 32 位站点 ID（hm.js? 后面的字符串），留空不启用
 
+site_verification:
+  google: l9PeDT2yGZvmri323P6l3gfVlPlCEqwLaGb5OdyE2WI
+  bing: 34E0689AD344D914C2452BF6DF21D2C3
+  baidu:
+
 footer:
   since: 2016

@@ -66,6 +66,15 @@ if (is_post()) {
 <title><%= pageTitle %></title>
 <meta name="description" content="<%= desc %>">
 <meta name="author" content="<%= config.author %>">
+<% if (theme.site_verification && theme.site_verification.google) { %>
+<meta name="google-site-verification" content="<%= String(theme.site_verification.google).trim() %>">
+<% } %>
+<% if (theme.site_verification && theme.site_verification.bing) { %>
+<meta name="msvalidate.01" content="<%= String(theme.site_verification.bing).trim() %>">
+<% } %>
+<% if (theme.site_verification && theme.site_verification.baidu) { %>
+<meta name="baidu-site-verification" content="<%= String(theme.site_verification.baidu).trim() %>">
+<% } %>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
