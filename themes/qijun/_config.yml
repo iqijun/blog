@@ -38,7 +38,7 @@ busuanzi: false
 
 # 访问统计（留空不加载；本地 localhost / 127.0.0.1 预览不上报）
 analytics:
-  google: # GA4 衡量 ID，例如 G-XXXXXXXXXX
+  google: # GA4 衡量 ID（G-XXXXXXXXXX）或 Google 代码 ID（GTM-XXXXXXXX）
   baidu:  # 百度统计 32 位站点 ID（hm.js? 后面的字符串）
 
 # 搜索引擎站点所有权验证（留空不输出）

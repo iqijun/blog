@@ -128,10 +128,14 @@ if (is_post()) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
-  window.gtag('config', googleId);
   var ga = document.createElement('script');
   ga.async = true;
+  <% if (googleAnalyticsId.indexOf('GTM-') === 0) { %>
+  ga.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(googleId);
+  <% } else { %>
+  window.gtag('config', googleId);
   ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleId);
+  <% } %>
   document.head.appendChild(ga);
   <% } %>
   <% if (baiduAnalyticsId) { %>
