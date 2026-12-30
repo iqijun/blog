@@ -26,6 +26,10 @@ var boot = {
     : null
 };
 
+var analytics = theme.analytics || {};
+var googleAnalyticsId = analytics.google == null ? '' : String(analytics.google).trim();
+var baiduAnalyticsId = analytics.baidu == null ? '' : String(analytics.baidu).trim();
+
 var jsonLd = null;
 if (is_post()) {
   var keywords = [];
@@ -106,3 +110,29 @@ if (is_post()) {
 <style>:root{--font-heading:<%- theme.font.heading_family %>,var(--font-heading-fallback)}</style>
 <% } %>
 <script>window.__QJ=<%- JSON.stringify(boot).replace(/</g, '\\u003c') %></script>
+<% if (googleAnalyticsId || baiduAnalyticsId) { %>
+<script>
+(function () {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  <% if (googleAnalyticsId) { %>
+  var googleId = <%- JSON.stringify(googleAnalyticsId).replace(/</g, '\\u003c') %>;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', googleId);
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleId);
+  document.head.appendChild(ga);
+  <% } %>
+  <% if (baiduAnalyticsId) { %>
+  var baiduId = <%- JSON.stringify(baiduAnalyticsId).replace(/</g, '\\u003c') %>;
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(baiduId);
+  document.head.appendChild(hm);
+  <% } %>
+})();
+</script>
+<% } %>

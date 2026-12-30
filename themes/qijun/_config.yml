@@ -36,6 +36,11 @@ utterances:
 # 不蒜子访问统计
 busuanzi: false
 
+# 访问统计（留空不加载；本地 localhost / 127.0.0.1 预览不上报）
+analytics:
+  google: # GA4 衡量 ID，例如 G-XXXXXXXXXX
+  baidu:  # 百度统计 32 位站点 ID（hm.js? 后面的字符串）
+
 # 页脚
 footer:
   since: 2016
